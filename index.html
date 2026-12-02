@@ -119,8 +119,12 @@
     .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 38px; color: rgba(251,248,242,.58); font-size: .72rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
     .hero-note::before { content: ""; width: 34px; height: 1px; background: var(--saffron); }
     .hero-art { position: relative; min-height: 470px; display: grid; place-items: center; }
-    .hero-art-frame { width: 100%; max-width: 555px; aspect-ratio: 1 / 1.02; overflow: hidden; border-radius: 2px; background: var(--sandstone); }
-    .hero-art-frame svg { width: 100%; height: 100%; }
+    .hero-art-frame { position: relative; width: 100%; max-width: 555px; aspect-ratio: 1 / 1.02; overflow: hidden; border-radius: 2px; background: var(--sandstone); box-shadow: 0 28px 70px rgba(0,0,0,.22); }
+    .hero-art-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(145deg, rgba(16,27,59,.06), transparent 55%, rgba(16,27,59,.18)); pointer-events: none; }
+    .hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(.82) contrast(1.03); }
+    .division-image { height: 194px; margin: -40px -42px 28px; overflow: hidden; background: var(--sandstone); }
+    .division-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .65s cubic-bezier(.2,.7,.2,1); }
+    .division-card:hover .division-image img { transform: scale(1.045); }
     .art-caption {
       position: absolute; right: -12px; bottom: 32px; padding: 14px 18px;
       background: var(--ivory); color: var(--indigo); box-shadow: 0 18px 40px rgba(0,0,0,.14);
@@ -266,6 +270,7 @@
       .section-intro { margin-bottom: 34px; }
       .division-grid, .detail-layout, .approach-grid, .statement-grid, .contact-grid { grid-template-columns: 1fr; }
       .division-card { min-height: 0; padding: 32px 26px; }
+      .division-image { height: 176px; margin: -32px -26px 25px; }
       .detail-layout, .contact-grid { gap: 36px; }
       .detail-copy { position: static; }
       .detail-list { grid-template-columns: 1fr; }
@@ -351,37 +356,14 @@
           </div>
           <div class="hero-note">Property insight · Finance connections · One point of contact</div>
         </div>
-        <div class="hero-art" aria-label="Abstract illustration of property and financial growth">
+                <div class="hero-art" aria-label="Contemporary commercial property architecture">
           <div class="hero-art-frame">
-            <svg viewBox="0 0 600 610" role="img" aria-labelledby="art-title art-desc">
-              <title id="art-title">Property meets capital</title>
-              <desc id="art-desc">An architectural city illustration with a rising saffron line connecting buildings.</desc>
-              <rect width="600" height="610" fill="#E9DFCF"/>
-              <circle cx="465" cy="118" r="82" fill="#FBF8F2" opacity=".72"/>
-              <path d="M0 470H600" stroke="#101B3B" stroke-opacity=".18" stroke-width="2"/>
-              <g fill="#101B3B">
-                <path d="M38 330h104v140H38z"/>
-                <path d="M157 238h111v232H157z"/>
-                <path d="M283 292h84v178h-84z"/>
-                <path d="M390 156h142v314H390z"/>
-                <path d="M540 280h60v190h-60z"/>
-              </g>
-              <g fill="#E9DFCF" opacity=".86">
-                <path d="M55 350h18v24H55zm34 0h18v24H89zm-34 43h18v24H55zm34 0h18v24H89zm-34 43h18v24H55zm34 0h18v24H89z"/>
-                <path d="M178 260h19v26h-19zm42 0h19v26h-19zm-42 48h19v26h-19zm42 0h19v26h-19zm-42 48h19v26h-19zm42 0h19v26h-19zm-42 48h19v26h-19zm42 0h19v26h-19z"/>
-                <path d="M302 314h16v23h-16zm32 0h16v23h-16zm-32 43h16v23h-16zm32 0h16v23h-16zm-32 43h16v23h-16zm32 0h16v23h-16z"/>
-                <path d="M414 180h22v30h-22zm42 0h22v30h-22zm42 0h22v30h-22zm-84 54h22v30h-22zm42 0h22v30h-22zm42 0h22v30h-22zm-84 54h22v30h-22zm42 0h22v30h-22zm42 0h22v30h-22zm-84 54h22v30h-22zm42 0h22v30h-22zm42 0h22v30h-22z"/>
-                <path d="M553 300h16v24h-16zm25 0h12v24h-12zm-25 42h16v24h-16zm25 0h12v24h-12zm-25 42h16v24h-16zm25 0h12v24h-12z"/>
-              </g>
-              <path d="M0 505C105 478 154 495 240 454S365 387 425 350 520 275 600 220" fill="none" stroke="#E07A2F" stroke-width="7" stroke-linecap="round"/>
-              <circle cx="600" cy="220" r="11" fill="#E07A2F"/>
-              <path d="M0 530C104 512 174 530 265 497S409 438 600 385V610H0Z" fill="#101B3B" opacity=".075"/>
-              <path d="M38 470h104M157 470h111M283 470h84M390 470h142" stroke="#E07A2F" stroke-width="3"/>
-              <text x="42" y="64" fill="#5B6478" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" letter-spacing="3">BUILT ON CONNECTION</text>
-              <path d="M42 84h46" stroke="#E07A2F" stroke-width="3"/>
-            </svg>
+            <img class="hero-photo"
+              src="https://images.unsplash.com/photo-1643391448961-621e0b1bc5b1?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwcm9maWxlLXBhZ2V8MXx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000"
+              alt="Modern glass office building with illuminated interiors at dusk"
+              loading="eager" fetchpriority="high" decoding="async">
           </div>
-          <div class="art-caption">One connected perspective · Ahmedabad</div>
+          <div class="art-caption">Architecture · Opportunity · Ahmedabad</div>
         </div>
       </div>
     </section>
@@ -395,6 +377,10 @@
         </div>
         <div class="division-grid">
           <article class="division-card property reveal">
+            <div class="division-image">
+              <img src="https://images.unsplash.com/photo-1758448511578-ec292173b70c?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000"
+                alt="Contemporary residential apartment building with landscaped grounds" loading="lazy" decoding="async">
+            </div>
             <div class="card-top">
               <span class="card-number">01 / REAL ESTATE</span>
               <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 21 24 6l19 15M10 19v23h28V19M19 42V27h10v15M16 23h.01M32 23h.01"/><path d="M34 9h7v8"/></svg>
@@ -405,6 +391,10 @@
             <a class="text-link" href="#real-estate">Explore real estate <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10h13M10 4l6 6-6 6"/></svg></a>
           </article>
           <article class="division-card finance reveal delay-1">
+            <div class="division-image">
+              <img src="https://images.unsplash.com/photo-1758518727734-98f0a55983b6?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000"
+                alt="Business professionals discussing financial reports in a modern office" loading="lazy" decoding="async">
+            </div>
             <div class="card-top">
               <span class="card-number">02 / FINANCE</span>
               <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 38h38M9 32l10-10 8 6 13-17M32 11h8v8"/><rect x="7" y="34" width="8" height="4"/><rect x="20" y="31" width="8" height="7"/><rect x="33" y="25" width="8" height="13"/></svg>
