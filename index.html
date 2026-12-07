@@ -229,6 +229,9 @@
     #form-message.success { color: #226744; }
     #form-message.error { color: #A1392C; }
     .form-privacy { margin: 12px 0 0; color: var(--slate); font-size: .69rem; }
+    .consent-row { display: flex; align-items: flex-start; gap: 10px; margin: 2px 0 14px; color: var(--slate); font-size: .76rem; line-height: 1.5; }
+    .consent-row input { width: 16px; height: 16px; flex: 0 0 16px; margin: 3px 0 0; accent-color: var(--saffron); }
+    .consent-row a, .form-privacy a { color: var(--indigo); text-decoration: underline; text-decoration-color: var(--saffron); text-underline-offset: 3px; }
 
     /* Footer */
     .footer { padding: 43px 0 23px; background: #0B142D; color: var(--ivory); }
@@ -593,9 +596,13 @@
               <label for="details">How can we help? *</label>
               <textarea id="details" name="details" placeholder="Share your location, budget, funding requirement or timeline..." required></textarea>
             </div>
+            <label class="consent-row" for="privacy-consent">
+              <input id="privacy-consent" name="privacy_consent" type="checkbox" value="yes" required>
+              <span>I have read the <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> and agree that Ishvanta Group may use my details to respond to this enquiry.</span>
+            </label>
             <button class="btn submit-btn" id="submit-button" type="submit">Send enquiry <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10h13M10 4l6 6-6 6"/></svg></button>
             <p id="form-message" role="status" aria-live="polite"></p>
-            <p class="form-privacy">Your details will be used to respond to this enquiry.</p>
+            <p class="form-privacy">Your information is handled as described in our <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
           </form>
         </div>
       </div>
@@ -630,7 +637,7 @@
       </div>
       <div class="footer-bottom">
         <span>© <span id="year"></span> Ishvanta Group. All rights reserved.</span>
-        <span><a href="mailto:info@ishvantagroup.com">info@ishvantagroup.com</a> · Ahmedabad, Gujarat</span>
+        <span><a href="/privacy-policy">Privacy Policy</a> · <a href="mailto:info@ishvantagroup.com">info@ishvantagroup.com</a> · Ahmedabad, Gujarat</span>
       </div>
     </div>
   </footer>
@@ -690,6 +697,7 @@
         var email = document.getElementById("email").value.trim();
         var phone = document.getElementById("phone").value.trim();
         var details = document.getElementById("details").value.trim();
+        var privacyConsent = document.getElementById("privacy-consent").checked;
 
         if (!name || !email || !phone || !details) {
           message.textContent = "Please complete all required fields before sending your enquiry.";
@@ -699,6 +707,12 @@
         if (!document.getElementById("email").checkValidity()) {
           message.textContent = "Please enter a valid email address.";
           message.className = "error";
+          return;
+        }
+        if (!privacyConsent) {
+          message.textContent = "Please read and accept the Privacy Policy to continue.";
+          message.className = "error";
+          document.getElementById("privacy-consent").focus();
           return;
         }
 
@@ -713,6 +727,7 @@
           phone: phone,
           enquiry_type: requirement.value,
           details: details,
+          privacy_consent: privacyConsent ? "Accepted" : "Not accepted",
           _subject: "New ISHVANTA " + selectedCategory.toUpperCase() + " enquiry",
           _template: "table",
           _captcha: "true"
