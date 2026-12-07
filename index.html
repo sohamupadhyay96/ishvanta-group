@@ -169,7 +169,7 @@
     .model-heading h2 { margin: 18px 0 18px; }
     .model-heading p { max-width: 39ch; color: var(--slate); margin-bottom: 28px; }
     .model-steps { border-top: 1px solid var(--line); }
-    .model-step { display: grid; grid-template-columns: 74px 1fr; gap: 22px; padding: 27px 0 31px; border-bottom: 1px solid var(--line); }
+    .model-step { display: grid; grid-template-columns: minmax(145px, .34fr) minmax(0, 1fr); gap: clamp(20px, 2.4vw, 32px); padding: 27px 0 31px; border-bottom: 1px solid var(--line); }
     .model-step .step-no { color: var(--saffron); font: 700 .76rem/1.4 var(--sans); letter-spacing: .16em; }
     .model-step h3 { margin: 0 0 9px; font-size: clamp(1.55rem, 2.4vw, 2.15rem); }
     .model-step p { max-width: 54ch; margin: 0; color: var(--slate); font-size: .91rem; }
@@ -296,7 +296,7 @@
       .division-media { height: 250px; }
       .model-grid, .contact-grid { gap: 34px; }
       .model-heading { position: static; }
-      .model-step { grid-template-columns: 51px 1fr; gap: 15px; padding-block: 23px; }
+      .model-step { grid-template-columns: minmax(145px, .34fr) minmax(0, 1fr); gap: 18px; padding-block: 23px; }
       .directory-top { display: block; margin-bottom: 32px; }
       .directory-top .directory-note { margin-top: 18px; }
       .directory-list { grid-template-columns: 1fr 1fr; }
@@ -306,6 +306,7 @@
     }
     @media (max-width: 500px) {
       .container { width: calc(100% - 32px); }
+      .model-step { grid-template-columns: 1fr; gap: 10px; }
       .brand { gap: 9px; }
       .brand-mark { width: 34px; height: 34px; flex-basis: 34px; }
       .brand-name { font-size: 1.42rem; letter-spacing: .10em; }
